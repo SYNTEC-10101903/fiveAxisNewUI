@@ -116,5 +116,15 @@
     <Folder Include="ViewModels\Base\" />
     <Folder Include="Views\Controls\" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icon\AddPath.png" />
+    <Resource Include="Icon\Delete.png" />
+    <Resource Include="Icon\Extend.png" />
+    <Resource Include="Icon\NCFile.png" />
+    <Resource Include="Icon\Order.png" />
+    <Resource Include="Icon\Standard.png" />
+    <Resource Include="Icon\ToolpathDirection.png" />
+    <Resource Include="Icon\Vector.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

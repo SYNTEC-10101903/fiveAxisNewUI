@@ -7,5 +7,6 @@
         <SolidColorBrush x:Key="TitleBarBackColorBrush" Color="#FFFFFF"/>
         <SolidColorBrush x:Key="FormBackColorBrush" Color="#FFFFFF"/>
         <SolidColorBrush x:Key="TitlebarTextColorBrush" Color="#4B4B4B"/>
+        <SolidColorBrush x:Key="FunctionBarBackColorBrush" Color="#F3F3F3"/>
     </Application.Resources>
 </Application>

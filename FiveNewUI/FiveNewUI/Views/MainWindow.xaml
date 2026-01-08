@@ -43,6 +43,8 @@
                 </StackPanel>
             </DockPanel>
         </Border>
+        <!-- Function Bar Panel -->
+        <Border Height="70" VerticalAlignment="Top" Margin="0,40,0,0" Background="{StaticResource FunctionBarBackColorBrush}"/>
         <!-- 其餘內容可放在這裡 -->
     </Grid>
 </Window>
