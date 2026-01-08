@@ -1,5 +1,6 @@
-﻿using System.Windows;
-using FiveNewUI.ViewModels;
+﻿using FiveNewUI.ViewModels;
+using System.Windows;
+using System.Windows.Input;
 
 namespace FiveNewUI.Views
 {
@@ -17,9 +18,16 @@ namespace FiveNewUI.Views
 			DataContext = _vm;
 		}
 
-		private void OnRequestClose()
+		void OnRequestClose()
 		{
 			this.Close(); // 這裡唯一允許出現 Close()
+		}
+
+		void CustomTitleBar_MouseLeftButtonDown( object sender, MouseButtonEventArgs e )
+		{
+			if( e.LeftButton == MouseButtonState.Pressed ) {
+				this.DragMove(); // 讓視窗跟著滑鼠拖曳
+			}
 		}
 	}
 }

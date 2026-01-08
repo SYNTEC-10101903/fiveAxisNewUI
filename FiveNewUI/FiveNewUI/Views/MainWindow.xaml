@@ -6,7 +6,7 @@
         WindowStyle="None" AllowsTransparency="True" Background="Transparent">
     <Grid Background="{StaticResource FormBackColorBrush}">
         <!-- Custom Title Bar -->
-        <Border x:Name="CustomTitleBar" Height="40" VerticalAlignment="Top" Background="{StaticResource TitleBarBackColorBrush}" Padding="0">
+        <Border x:Name="CustomTitleBar" Height="40" VerticalAlignment="Top" Background="{StaticResource TitleBarBackColorBrush}" Padding="0" MouseLeftButtonDown="CustomTitleBar_MouseLeftButtonDown">
             <DockPanel LastChildFill="False" Margin="0">
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
                     <Image Source="pack://application:,,,/Icon/Syntec.png" Width="32" Height="32" Margin="8,0,0,0"/>
