@@ -4,6 +4,6 @@
              xmlns:local="clr-namespace:FiveNewUI"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <SolidColorBrush x:Key="TitleBarBackColorBrush" Color="#FFFFFF"/>
     </Application.Resources>
 </Application>

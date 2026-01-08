@@ -5,8 +5,17 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FiveNewUI"
         mc:Ignorable="d"
-        Title="MainWindow" Height="860" Width="1080">
+        Title="MainWindow" Height="860" Width="1080"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent">
     <Grid>
-        
+        <!-- Custom Title Bar -->
+        <Border x:Name="CustomTitleBar" Height="40" VerticalAlignment="Top" 
+                Background="{StaticResource TitleBarBackColorBrush}" Padding="0">
+            <DockPanel LastChildFill="False" Margin="0">
+                <Image Source="pack://application:,,,/Icon/Syntec.png" Width="32" Height="32" Margin="8,0,0,0" DockPanel.Dock="Left"/>
+                <!-- 其他Title Bar內容可在這裡擴充 -->
+            </DockPanel>
+        </Border>
+        <!-- 其餘內容可放在這裡 -->
     </Grid>
 </Window>

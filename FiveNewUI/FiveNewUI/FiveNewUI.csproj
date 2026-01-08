@@ -95,5 +95,17 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icon\Cross.png" />
+    <Resource Include="Icon\Dash.png" />
+    <Resource Include="Icon\Square.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icon\CAD.png" />
+    <Resource Include="Icon\CAM.png" />
+    <Resource Include="Icon\File.png" />
+    <Resource Include="Icon\Message.png" />
+    <Resource Include="Icon\Syntec.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
