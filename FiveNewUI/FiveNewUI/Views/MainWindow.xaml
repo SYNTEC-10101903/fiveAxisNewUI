@@ -98,11 +98,49 @@
                 </StackPanel>
             </Grid>
         </Border>
-        <!-- Function Bar 下方左側圓角矩形 -->
-        <Border Width="120" CornerRadius="6" Background="{StaticResource TreeViewBackColorBrush}" HorizontalAlignment="Left" VerticalAlignment="Stretch" Margin="0,100,0,10"/>
-        <!-- Function Bar 下方右側 Hot Key Panel -->
-        <Border Width="50" CornerRadius="25" BorderBrush="{StaticResource HotKeyBorderBrush}" BorderThickness="3" Background="{StaticResource HotKeyBackColorBrush}"
-                HorizontalAlignment="Right" VerticalAlignment="Stretch" Margin="0,100,10,10"/>
+        <!-- Function Bar 下方三個 panel 水平排列 -->
+        <Grid Margin="0,100,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <!-- Tree Panel -->
+            <Border Grid.Column="0" Width="120" CornerRadius="6" Background="{StaticResource TreeViewBackColorBrush}" VerticalAlignment="Stretch"/>
+            <!-- 中間透明 Panel -->
+            <Border Grid.Column="1" Background="Transparent" BorderBrush="{StaticResource HotKeyBorderBrush}" BorderThickness="0" VerticalAlignment="Stretch" Margin="10,0">
+                <Grid Margin="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="80"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <!-- 上方 panel，高度 60 -->
+                    <Border x:Name="MessagePanel" Grid.Row="0" Background="Transparent" CornerRadius="6" BorderThickness="1" BorderBrush="{StaticResource MessageBorderBrush}" Margin="0,0,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="2*"/>
+                            </Grid.RowDefinitions>
+                            <!-- 上方 1/3 panel，透明背景，最左側有 icon -->
+                                    <Border Grid.Row="0" Background="Transparent">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Image Source="pack://application:,,,/Icon/Message.png" Width="24" Height="24" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                                            <TextBlock Text="操作提醒" VerticalAlignment="Center" Margin="8,0,4,0" FontSize="14" Foreground="Black"/>
+                                        </StackPanel>
+                                    </Border>
+                            <!-- 下方 2/3 可放其他內容 -->
+                            <Border Grid.Row="1" Background="Transparent"/>
+                        </Grid>
+                    </Border>
+                    <!-- 下方 panel，填滿剩餘高度，與上方間距 10 -->
+                    <Border Grid.Row="2" Background="Transparent"/>
+                </Grid>
+            </Border>
+            <!-- Hot Key Panel -->
+            <Border Grid.Column="2" Width="50" CornerRadius="25" BorderBrush="{StaticResource HotKeyBorderBrush}" BorderThickness="3" Background="{StaticResource HotKeyBackColorBrush}"
+                    VerticalAlignment="Stretch" Margin="0,0,10,0"/>
+        </Grid>
         <!-- 其餘內容可放在這裡 -->
     </Grid>
 </Window>

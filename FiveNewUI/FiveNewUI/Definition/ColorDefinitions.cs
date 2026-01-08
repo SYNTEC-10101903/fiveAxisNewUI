@@ -13,5 +13,7 @@ namespace FiveNewUI.Definition
         public static readonly Color FunctionButtonTextColor = (Color)ColorConverter.ConvertFromString("#000000");
         public static readonly Color HotKeyBorder = (Color)ColorConverter.ConvertFromString("#A6A6A6");
         public static readonly Color HotKeyBackColor = (Color)ColorConverter.ConvertFromString("#F2F2F2");
-    }
+        public static readonly Color MessageBorder = (Color)ColorConverter.ConvertFromString("#F2F2F2");
+		public static readonly Color MessageTitleTextColor = (Color)ColorConverter.ConvertFromString( "#000000" );
+	}
 }
