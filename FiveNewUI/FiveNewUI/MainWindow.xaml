@@ -7,12 +7,23 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="860" Width="1080"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent">
-    <Grid>
+    <Grid Background="{StaticResource FormBackColorBrush}">
         <!-- Custom Title Bar -->
         <Border x:Name="CustomTitleBar" Height="40" VerticalAlignment="Top" 
                 Background="{StaticResource TitleBarBackColorBrush}" Padding="0">
             <DockPanel LastChildFill="False" Margin="0">
                 <Image Source="pack://application:,,,/Icon/Syntec.png" Width="32" Height="32" Margin="8,0,0,0" DockPanel.Dock="Left"/>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
+                    <Button Background="Transparent" BorderThickness="0" Padding="6">
+                        <Image Source="pack://application:,,,/Icon/Dash.png" Width="20" Height="20"/>
+                    </Button>
+                    <Button Background="Transparent" BorderThickness="0" Padding="6">
+                        <Image Source="pack://application:,,,/Icon/Square.png" Width="20" Height="20"/>
+                    </Button>
+                    <Button Background="Transparent" BorderThickness="0" Padding="6">
+                        <Image Source="pack://application:,,,/Icon/Cross.png" Width="20" Height="20"/>
+                    </Button>
+                </StackPanel>
                 <!-- 其他Title Bar內容可在這裡擴充 -->
             </DockPanel>
         </Border>

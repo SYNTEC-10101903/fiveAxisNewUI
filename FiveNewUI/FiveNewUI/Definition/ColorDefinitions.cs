@@ -5,6 +5,7 @@ namespace FiveNewUI.Definition
     public static class ColorDefinitions
     {
         public static readonly Color TitleBarBackColor = (Color)ColorConverter.ConvertFromString("#FFFFFF");
+        public static readonly Color FormBackColor = (Color)ColorConverter.ConvertFromString("#FFFFFF");
         public static readonly Color FunctionBarBackColor = (Color)ColorConverter.ConvertFromString("#F3F3F3");
         public static readonly Color TreeViewBackColor = (Color)ColorConverter.ConvertFromString("#F3F3F3");
         public static readonly Color HintBoxBorderColor = (Color)ColorConverter.ConvertFromString("#F2F2F2");
