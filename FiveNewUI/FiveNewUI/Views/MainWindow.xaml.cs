@@ -25,8 +25,14 @@ namespace FiveNewUI.Views
 
 		void CustomTitleBar_MouseLeftButtonDown( object sender, MouseButtonEventArgs e )
 		{
-			if( e.LeftButton == MouseButtonState.Pressed ) {
-				this.DragMove(); // 讓視窗跟著滑鼠拖曳
+			if( e.ClickCount == 2 ) // 雙擊
+	{
+				this.WindowState = this.WindowState == WindowState.Normal
+					? WindowState.Maximized
+					: WindowState.Normal;
+			}
+			else if( e.LeftButton == MouseButtonState.Pressed ) {
+				this.DragMove(); // 拖曳
 			}
 		}
 	}
