@@ -126,5 +126,8 @@
     <Resource Include="Icon\ToolpathDirection.png" />
     <Resource Include="Icon\Vector.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icon\Connect.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
