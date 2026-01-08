@@ -1,16 +1,12 @@
 ﻿<Window x:Class="FiveNewUI.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:FiveNewUI.Views"
-        mc:Ignorable="d"
+        xmlns:local="clr-namespace:FiveNewUI"
         Title="MainWindow" Height="860" Width="1080"
         WindowStyle="None" AllowsTransparency="True" Background="Transparent">
     <Grid Background="{StaticResource FormBackColorBrush}">
         <!-- Custom Title Bar -->
-        <Border x:Name="CustomTitleBar" Height="40" VerticalAlignment="Top" 
-                Background="{StaticResource TitleBarBackColorBrush}" Padding="0">
+        <Border x:Name="CustomTitleBar" Height="40" VerticalAlignment="Top" Background="{StaticResource TitleBarBackColorBrush}" Padding="0">
             <DockPanel LastChildFill="False" Margin="0">
                 <Image Source="pack://application:,,,/Icon/Syntec.png" Width="32" Height="32" Margin="8,0,0,0" DockPanel.Dock="Left"/>
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
@@ -20,11 +16,11 @@
                     <Button Background="Transparent" BorderThickness="0" Padding="6">
                         <Image Source="pack://application:,,,/Icon/Square.png" Width="20" Height="20"/>
                     </Button>
-                    <Button Background="Transparent" BorderThickness="0" Padding="6">
+                    <Button Background="Transparent" BorderThickness="0" Padding="6"
+                            Command="{Binding CloseCommand}">
                         <Image Source="pack://application:,,,/Icon/Cross.png" Width="20" Height="20"/>
                     </Button>
                 </StackPanel>
-                <!-- 其他Title Bar內容可在這裡擴充 -->
             </DockPanel>
         </Border>
         <!-- 其餘內容可放在這裡 -->

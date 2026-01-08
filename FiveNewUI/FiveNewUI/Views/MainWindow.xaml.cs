@@ -1,15 +1,25 @@
 ﻿using System.Windows;
+using FiveNewUI.ViewModels;
 
 namespace FiveNewUI.Views
 {
-	/// <summary>
-	/// Interaction logic for MainWindow.xaml
-	/// </summary>
 	public partial class MainWindow : Window
 	{
+		private readonly MainWindowViewModel _vm;
+
 		public MainWindow()
 		{
 			InitializeComponent();
+
+			_vm = new MainWindowViewModel();
+			_vm.RequestClose += OnRequestClose;
+
+			DataContext = _vm;
+		}
+
+		private void OnRequestClose()
+		{
+			this.Close(); // 這裡唯一允許出現 Close()
 		}
 	}
 }
