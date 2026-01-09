@@ -3,8 +3,12 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:FiveNewUI"
         xmlns:viewsControls="clr-namespace:FiveNewUI.Views.Controls"
+        xmlns:converters="clr-namespace:FiveNewUI.Converters"
         Title="MainWindow" Height="860" Width="1080"
         WindowStyle="None">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+    </Window.Resources>
     <Grid Background="{StaticResource FormBackColorBrush}">
         <!-- Custom Title Bar -->
         <Border x:Name="CustomTitleBar" Height="40" VerticalAlignment="Top" Background="{StaticResource TitleBarBackColorBrush}" Padding="0" MouseLeftButtonDown="CustomTitleBar_MouseLeftButtonDown" >
@@ -48,7 +52,8 @@
         <Border Height="50" VerticalAlignment="Top" Margin="0,40,0,0" Background="{StaticResource FunctionBarBackColorBrush}">
             <Grid>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Height="70">
-                    <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
+                    <Button x:Name="Button_AddPath" Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center"
+                            Command="{Binding ShowPropertyPanelCommand}">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <Image Source="pack://application:,,,/Icon/AddPath.png" Width="24" Height="24" HorizontalAlignment="Center"/>
                             <TextBlock Text="新增路徑" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
@@ -99,53 +104,65 @@
                 </StackPanel>
             </Grid>
         </Border>
-        <!-- Function Bar 下方三個 panel 水平排列 -->
+        <!-- Function Panel + PropertyPanel 容器：上方為 Function Panel，底部為 Property Panel -->
         <Grid Margin="0,100,0,10">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <!-- Tree Panel -->
-            <Border Grid.Column="0" Width="120" CornerRadius="6" Background="{StaticResource TreeViewBackColorBrush}" VerticalAlignment="Stretch"/>
-            <!-- 中間透明 Panel -->
-            <Border x:Name="MainPanel" Grid.Column="1" Background="Transparent" BorderBrush="{StaticResource HotKeyBorderBrush}" BorderThickness="0" VerticalAlignment="Stretch" Margin="10,0">
-                <Grid Margin="0">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="80"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <!-- 上方 panel，高度 60 -->
-                    <Border x:Name="MessagePanel" Grid.Row="0" Background="Transparent" CornerRadius="6" BorderThickness="1" BorderBrush="{StaticResource MessageBorderBrush}" Margin="0,0,0,0">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="*"/>
-                                <RowDefinition Height="2*"/>
-                            </Grid.RowDefinitions>
-                            <!-- 上方 1/3 panel，透明背景，最左側有 icon -->
-                            <Border Grid.Row="0" Background="Transparent">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Image Source="pack://application:,,,/Icon/Message.png" Width="24" Height="24" VerticalAlignment="Center" Margin="5,0,0,0"/>
-                                    <TextBlock Text="操作提醒" VerticalAlignment="Center" Margin="8,0,4,0" FontSize="14" Foreground="Black"/>
-                                </StackPanel>
-                            </Border>
-                            <!-- 中間區域承載 OCC Viewer -->
-                            <Border Grid.Row="1" Background="Transparent" MinHeight="200">
-                               
-                            </Border>
-                        </Grid>
-                    </Border>
-                    <!-- 中間 -->
-                    <Border x:Name="OCCPanel" Grid.Row="1" Background="Transparent">
-                        <Grid>
-                            <viewsControls:OCCViewerControl />
-                        </Grid>
-                    </Border>
-                </Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <!-- 上方整個 Function Panel 區塊（原本的三欄 Grid） -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <!-- Tree Panel -->
+                <Border Grid.Column="0" Width="120" CornerRadius="6" Background="{StaticResource TreeViewBackColorBrush}" VerticalAlignment="Stretch"/>
+                <!-- 中間透明 Panel -->
+                <Border x:Name="MainPanel" Grid.Column="1" Background="Transparent" BorderBrush="{StaticResource HotKeyBorderBrush}" BorderThickness="0" VerticalAlignment="Stretch" Margin="10,0">
+                    <Grid Margin="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="80"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- 上方 panel，高度 60 -->
+                        <Border x:Name="MessagePanel" Grid.Row="0" Background="Transparent" CornerRadius="6" BorderThickness="1" BorderBrush="{StaticResource MessageBorderBrush}" Margin="0,0,0,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="2*"/>
+                                </Grid.RowDefinitions>
+                                <!-- 上方 1/3 panel，透明背景，最左側有 icon -->
+                                <Border Grid.Row="0" Background="Transparent">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Image Source="pack://application:,,,/Icon/Message.png" Width="24" Height="24" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                                        <TextBlock Text="操作提醒" VerticalAlignment="Center" Margin="8,0,4,0" FontSize="14" Foreground="Black"/>
+                                    </StackPanel>
+                                </Border>
+                                <!-- 中間區域承載 OCC Viewer -->
+                                <Border Grid.Row="1" Background="Transparent" MinHeight="200">
+                                   
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <!-- 中間 -->
+                        <Border x:Name="OCCPanel" Grid.Row="1" Background="Transparent">
+                            <Grid>
+                                <viewsControls:OCCViewerControl />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+                <!-- Hot Key Panel -->
+                <Border Grid.Column="2" Width="50" CornerRadius="25" BorderBrush="{StaticResource HotKeyBorderBrush}" BorderThickness="3" Background="{StaticResource HotKeyBackColorBrush}"
+                        VerticalAlignment="Stretch" Margin="0,0,10,0"/>
+            </Grid>
+            <!-- 下方 Property Panel，固定高度 200，顯示於 Function Panel 之下 -->
+            <Border x:Name="PropertyPanel" Grid.Row="1" Height="200" Background="LightGray"
+                    Visibility="{Binding IsPropertyPanelVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                <TextBlock Text="Property Panel" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             </Border>
-            <!-- Hot Key Panel -->
-            <Border Grid.Column="2" Width="50" CornerRadius="25" BorderBrush="{StaticResource HotKeyBorderBrush}" BorderThickness="3" Background="{StaticResource HotKeyBackColorBrush}"
-                    VerticalAlignment="Stretch" Margin="0,0,10,0"/>
         </Grid>
         <!-- 其餘內容可放在這裡 -->
     </Grid>
