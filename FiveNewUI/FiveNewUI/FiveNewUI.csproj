@@ -140,11 +140,11 @@
     <Resource Include="Icon\Connect.png" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="C:\Users\10101903\Desktop\WPFTrying\OCCTool\OCCTool.csproj">
+    <ProjectReference Include="OCCTool\OCCTool.csproj">
       <Project>{e9c0ab57-4558-4baf-b154-b20169a256fe}</Project>
       <Name>OCCTool</Name>
     </ProjectReference>
-    <ProjectReference Include="C:\Users\10101903\Desktop\WPFTrying\OCCViewer\OCCViewer.csproj">
+    <ProjectReference Include="OCCViewer\OCCViewer.csproj">
       <Project>{b70d417c-8417-49ee-ac5f-dc0bcfd2e38e}</Project>
       <Name>OCCViewer</Name>
     </ProjectReference>
