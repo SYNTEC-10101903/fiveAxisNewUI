@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="FiveNewUI.Views.Controls.CAMFunction"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FiveNewUI.Views.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Height="70">
+            <ToggleButton x:Name="Button_AddPath"
+   Background="Transparent"
+   BorderThickness="0"
+   Padding="12,4"
+   VerticalAlignment="Center"
+   IsChecked="{Binding IsPropertyPanelVisible, Mode=TwoWay}">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Icon/AddPath.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="新增路徑" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                </StackPanel>
+            </ToggleButton>
+            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Icon/Delete.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="刪除路徑" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Icon/Extend.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="加工延伸" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Icon/Vector.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="向量調整" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Icon/Order.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="加工順序" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Icon/Standard.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="設定圖元" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Icon/Connect.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="刀路銜接" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Icon/NCFile.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="轉出NC" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </Grid>
+</UserControl>

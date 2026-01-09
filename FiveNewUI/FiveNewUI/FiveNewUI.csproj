@@ -57,6 +57,14 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Page Include="Views\Controls\CADFunction.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Controls\CAMFunction.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\Controls\OCCViewerControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -74,6 +82,12 @@
     <Compile Include="Definition\ColorDefinitions.cs" />
     <Compile Include="ViewModels\MainWindowViewModel.cs" />
     <Compile Include="ViewModels\OCCViewerViewModel.cs" />
+    <Compile Include="Views\Controls\CADFunction.xaml.cs">
+      <DependentUpon>CADFunction.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Controls\CAMFunction.xaml.cs">
+      <DependentUpon>CAMFunction.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Controls\OCCViewerControl.xaml.cs">
       <DependentUpon>OCCViewerControl.xaml</DependentUpon>
     </Compile>
