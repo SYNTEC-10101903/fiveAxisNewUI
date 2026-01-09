@@ -13,9 +13,10 @@ namespace FiveNewUI.ViewModels
         public ICommand TogglePropertyPanelCommand { get; }
         public ICommand SwitchToCAMCommand { get; }
         public ICommand SwitchToCADCommand { get; }
+		public ICommand SwitchToFileCommand { get; }
 
-        // Event 讓 View 知道要關閉視窗
-        public event Action RequestClose;
+		// Event 讓 View 知道要關閉視窗
+		public event Action RequestClose;
 
         private bool _isPropertyPanelVisible;
         public bool IsPropertyPanelVisible
@@ -25,7 +26,7 @@ namespace FiveNewUI.ViewModels
         }
 
         // FunctionBar 切換用屬性
-        private string _currentFunctionBarType = "CAM";
+        private string _currentFunctionBarType = "File";
         public string CurrentFunctionBarType
         {
             get => _currentFunctionBarType;
@@ -40,7 +41,8 @@ namespace FiveNewUI.ViewModels
 
             SwitchToCAMCommand = new RelayCommand(() => CurrentFunctionBarType = "CAM");
             SwitchToCADCommand = new RelayCommand(() => CurrentFunctionBarType = "CAD");
-        }
+			SwitchToFileCommand = new RelayCommand( () => CurrentFunctionBarType = "File" );
+		}
 
         private void OnClose()
         {

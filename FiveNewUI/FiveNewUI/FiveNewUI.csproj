@@ -65,6 +65,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\Controls\FileFunction.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\Controls\OCCViewerControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -87,6 +91,9 @@
     </Compile>
     <Compile Include="Views\Controls\CAMFunction.xaml.cs">
       <DependentUpon>CAMFunction.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Controls\FileFunction.xaml.cs">
+      <DependentUpon>FileFunction.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Controls\OCCViewerControl.xaml.cs">
       <DependentUpon>OCCViewerControl.xaml</DependentUpon>
@@ -173,6 +180,13 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Icon\AxisTrans.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icon\Import3D.png" />
+    <Resource Include="Icon\OpenFile.png" />
+    <Resource Include="Icon\Save.png" />
+  </ItemGroup>
+  <ItemGroup>
     <Resource Include="Icon\ThreePointTrans.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

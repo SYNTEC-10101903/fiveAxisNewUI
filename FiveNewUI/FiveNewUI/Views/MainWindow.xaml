@@ -6,6 +6,18 @@
         WindowStyle="None">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <!-- File 按鈕樣式 -->
+        <Style x:Key="FileButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{StaticResource TitlebarTextColorBrush}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CurrentFunctionBarType}" Value="File">
+                    <Setter Property="Background" Value="{StaticResource TitleBarHighLight}"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
         <!-- CAD 按鈕樣式 -->
         <Style x:Key="CADButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
@@ -37,10 +49,13 @@
             <DockPanel LastChildFill="False" Margin="0">
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
                     <Image Source="pack://application:,,,/Icon/Syntec.png" Width="32" Height="32" Margin="8,0,0,0"/>
-                    <Button Background="Transparent" BorderThickness="0" Padding="4,0,8,0" VerticalAlignment="Center">
+                    <Button x:Name="Button_File"
+                            Command="{Binding SwitchToFileCommand}"
+                            Style="{StaticResource FileButtonStyle}"
+                            Padding="4,0,8,0" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Image Source="pack://application:,,,/Icon/File.png" Width="20" Height="20"/>
-                            <TextBlock Text="檔案" Foreground="{StaticResource TitlebarTextColorBrush}" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="檔案" Margin="4,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                     <Button x:Name="Button_CAD"
@@ -90,11 +105,29 @@
                                 </Setter.Value>
                             </Setter>
                             <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentFunctionBarType}" Value="CAM">
+                                    <Setter Property="ContentTemplate">
+                                        <Setter.Value>
+                                            <DataTemplate>
+                                                <viewsControls:CADFunction />
+                                            </DataTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
                                 <DataTrigger Binding="{Binding CurrentFunctionBarType}" Value="CAD">
                                     <Setter Property="ContentTemplate">
                                         <Setter.Value>
                                             <DataTemplate>
                                                 <viewsControls:CADFunction />
+                                            </DataTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding CurrentFunctionBarType}" Value="File">
+                                    <Setter Property="ContentTemplate">
+                                        <Setter.Value>
+                                            <DataTemplate>
+                                                <viewsControls:FileFunction />
                                             </DataTemplate>
                                         </Setter.Value>
                                     </Setter>
