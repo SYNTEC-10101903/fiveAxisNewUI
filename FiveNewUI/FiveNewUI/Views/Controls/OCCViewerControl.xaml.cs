@@ -1,6 +1,7 @@
 ﻿using FiveNewUI.ViewModels; // ViewModel
 using OCCViewer;
 using System;
+using System.Windows;
 using System.Windows.Controls;
 using WinFormsDockStyle = System.Windows.Forms.DockStyle;
 using WinFormsPanel = System.Windows.Forms.Panel;

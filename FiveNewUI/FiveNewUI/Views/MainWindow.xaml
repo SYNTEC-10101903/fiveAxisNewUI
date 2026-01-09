@@ -52,13 +52,17 @@
         <Border Height="50" VerticalAlignment="Top" Margin="0,40,0,0" Background="{StaticResource FunctionBarBackColorBrush}">
             <Grid>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" Height="70">
-                    <Button x:Name="Button_AddPath" Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center"
-                            Command="{Binding ShowPropertyPanelCommand}">
+                    <ToggleButton x:Name="Button_AddPath"
+              Background="Transparent"
+              BorderThickness="0"
+              Padding="12,4"
+              VerticalAlignment="Center"
+              IsChecked="{Binding IsPropertyPanelVisible, Mode=TwoWay}">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <Image Source="pack://application:,,,/Icon/AddPath.png" Width="24" Height="24" HorizontalAlignment="Center"/>
                             <TextBlock Text="新增路徑" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
                         </StackPanel>
-                    </Button>
+                    </ToggleButton>
                     <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
                         <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <Image Source="pack://application:,,,/Icon/Delete.png" Width="24" Height="24" HorizontalAlignment="Center"/>
@@ -142,7 +146,7 @@
                                 </Border>
                                 <!-- 中間區域承載 OCC Viewer -->
                                 <Border Grid.Row="1" Background="Transparent" MinHeight="200">
-                                   
+
                                 </Border>
                             </Grid>
                         </Border>

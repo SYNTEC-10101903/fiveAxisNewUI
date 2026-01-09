@@ -122,10 +122,10 @@ namespace OCCViewer
 			return true;
 		}
 
-		~Viewer()
-		{
-			Dispose();
-		}
+       ~Viewer()
+       {
+           Dispose();
+       }
 
 		public V3d_View GetView()
 		{
@@ -322,7 +322,7 @@ namespace OCCViewer
 			}
 		}
 
-		public void ZoomAllView()
+		public void         ZoomAllView()
 		{
 			if( myView != null ) {
 				myView.FitAll();
@@ -391,20 +391,20 @@ namespace OCCViewer
 			}
 
 			// Display the shape
-			try
-			{
-				ClearDisplayed();
-				var ais = new AIS_Shape(shape);
-				myAISContext.Display(ais, true);
-				myLastDisplayed = ais;
-				ZoomAllView();
-				UpdateView();
-				return true;
-			}
-			catch (Exception)
-			{
-				return false;
-			}
+           try
+           {
+               ClearDisplayed();
+               var ais = new AIS_Shape(shape);
+               myAISContext.Display(ais, true);
+               myLastDisplayed = ais;
+               ZoomAllView();
+               UpdateView();
+               return true;
+           }
+           catch (Exception)
+           {
+               return false;
+           }
 		}
 
 		public void Reset()
