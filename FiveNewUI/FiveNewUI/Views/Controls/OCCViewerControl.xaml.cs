@@ -34,7 +34,7 @@ namespace FiveNewUI.Views.Controls
 					var vm = DataContext as OCCViewerViewModel;
 					vm?.AttachViewer(_viewer);
 					vm?.TryAutoLoad();
-					Console.WriteLine( $"Host size: {winFormsHost.ActualWidth}x{winFormsHost.ActualHeight}" );
+					_viewer.SetBackgroundColor( 255, 255, 255 );
 				}
 			}
 		}

@@ -114,7 +114,6 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="80"/>
                         <RowDefinition Height="*"/>
-                        <RowDefinition Height="10"/>
                     </Grid.RowDefinitions>
                     <!-- 上方 panel，高度 60 -->
                     <Border x:Name="MessagePanel" Grid.Row="0" Background="Transparent" CornerRadius="6" BorderThickness="1" BorderBrush="{StaticResource MessageBorderBrush}" Margin="0,0,0,0">
@@ -141,9 +140,6 @@
                         <Grid>
                             <viewsControls:OCCViewerControl />
                         </Grid>
-                    </Border>
-                    <!-- 下方間距 10 的占位 -->
-                    <Border x:Name="MarginArea" Grid.Row="2" Background="Transparent">
                     </Border>
                 </Grid>
             </Border>
