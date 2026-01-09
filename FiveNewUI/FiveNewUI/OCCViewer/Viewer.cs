@@ -395,6 +395,8 @@ namespace OCCViewer
            {
                ClearDisplayed();
                var ais = new AIS_Shape(shape);
+               // 設定顯示模式為 Shaded (1)
+               ais.SetDisplayMode(1);
                myAISContext.Display(ais, true);
                myLastDisplayed = ais;
                ZoomAllView();

@@ -109,7 +109,7 @@
                                     <Setter Property="ContentTemplate">
                                         <Setter.Value>
                                             <DataTemplate>
-                                                <viewsControls:CADFunction />
+                                                <viewsControls:CAMFunction />
                                             </DataTemplate>
                                         </Setter.Value>
                                     </Setter>
