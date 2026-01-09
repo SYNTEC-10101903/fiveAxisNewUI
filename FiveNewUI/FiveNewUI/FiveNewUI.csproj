@@ -163,5 +163,17 @@
       <Name>OCCViewer</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icon\ArcCenter.png" />
+    <Resource Include="Icon\ConnectLine.png" />
+    <Resource Include="Icon\PathCenter.png" />
+    <Resource Include="Icon\PointCenter.png" />
+    <Resource Include="Icon\SewPart.png" />
+    <Resource Include="Icon\TransByManual.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Icon\AxisTrans.png" />
+    <Resource Include="Icon\ThreePointTrans.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -15,50 +15,50 @@ Padding="12,4"
 VerticalAlignment="Center"
 IsChecked="{Binding IsPropertyPanelVisible, Mode=TwoWay}">
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Image Source="pack://application:,,,/Icon/AddPath.png" Width="24" Height="24" HorizontalAlignment="Center"/>
-                    <TextBlock Text="新增路徑" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                    <Image Source="pack://application:,,,/Icon/SewPart.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="模型縫補" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
                 </StackPanel>
             </ToggleButton>
             <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Image Source="pack://application:,,,/Icon/Delete.png" Width="24" Height="24" HorizontalAlignment="Center"/>
-                    <TextBlock Text="刪除路徑" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                    <Image Source="pack://application:,,,/Icon/ArcCenter.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="新增圓弧中心" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
                 </StackPanel>
             </Button>
             <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Image Source="pack://application:,,,/Icon/Extend.png" Width="24" Height="24" HorizontalAlignment="Center"/>
-                    <TextBlock Text="加工延伸" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                    <Image Source="pack://application:,,,/Icon/PathCenter.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="新增線段中心" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
                 </StackPanel>
             </Button>
             <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Image Source="pack://application:,,,/Icon/Vector.png" Width="24" Height="24" HorizontalAlignment="Center"/>
-                    <TextBlock Text="向量調整" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                </StackPanel>
-            </Button>
-            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
-                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Image Source="pack://application:,,,/Icon/Order.png" Width="24" Height="24" HorizontalAlignment="Center"/>
-                    <TextBlock Text="加工順序" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
-                </StackPanel>
-            </Button>
-            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
-                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Image Source="pack://application:,,,/Icon/Standard.png" Width="24" Height="24" HorizontalAlignment="Center"/>
-                    <TextBlock Text="設定圖元" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                    <Image Source="pack://application:,,,/Icon/PointCenter.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="新增兩點中心" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
                 </StackPanel>
             </Button>
             <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Image Source="pack://application:,,,/Icon/Connect.png" Width="24" Height="24" HorizontalAlignment="Center"/>
-                    <TextBlock Text="刀路銜接" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                    <TextBlock Text="新增兩點連線" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
                 </StackPanel>
             </Button>
             <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Image Source="pack://application:,,,/Icon/NCFile.png" Width="24" Height="24" HorizontalAlignment="Center"/>
-                    <TextBlock Text="轉出NC" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                    <Image Source="pack://application:,,,/Icon/TransByManual.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="手動轉換" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Icon/ThreePointTrans.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="三點轉換" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
+                </StackPanel>
+            </Button>
+            <Button Background="Transparent" BorderThickness="0" Padding="12,4" VerticalAlignment="Center">
+                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image Source="pack://application:,,,/Icon/AxisTrans.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                    <TextBlock Text="軸向轉換" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
                 </StackPanel>
             </Button>
         </StackPanel>
