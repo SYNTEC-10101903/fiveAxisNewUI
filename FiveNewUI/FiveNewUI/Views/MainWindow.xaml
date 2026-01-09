@@ -1,13 +1,35 @@
 ﻿<Window x:Class="FiveNewUI.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="clr-namespace:FiveNewUI"
         xmlns:viewsControls="clr-namespace:FiveNewUI.Views.Controls"
-        xmlns:converters="clr-namespace:FiveNewUI.Converters"
         Title="MainWindow" Height="860" Width="1080"
         WindowStyle="None">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <!-- CAD 按鈕樣式 -->
+        <Style x:Key="CADButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{StaticResource TitlebarTextColorBrush}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CurrentFunctionBarType}" Value="CAD">
+                    <Setter Property="Background" Value="{StaticResource TitleBarHighLight}"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <!-- CAM 按鈕樣式 -->
+        <Style x:Key="CAMButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="{StaticResource TitlebarTextColorBrush}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CurrentFunctionBarType}" Value="CAM">
+                    <Setter Property="Background" Value="{StaticResource TitleBarHighLight}"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
     <Grid Background="{StaticResource FormBackColorBrush}">
         <!-- Custom Title Bar -->
@@ -21,16 +43,22 @@
                             <TextBlock Text="檔案" Foreground="{StaticResource TitlebarTextColorBrush}" Margin="4,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Background="Transparent" BorderThickness="0" Padding="4,0,8,0" VerticalAlignment="Center">
+                    <Button x:Name="Button_CAD"
+                            Command="{Binding SwitchToCADCommand}"
+                            Style="{StaticResource CADButtonStyle}"
+                            Padding="4,0,8,0" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Image Source="pack://application:,,,/Icon/CAD.png" Width="20" Height="20"/>
-                            <TextBlock Text="CAD" Foreground="{StaticResource TitlebarTextColorBrush}" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="CAD" Margin="4,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
-                    <Button Background="Transparent" BorderThickness="0" Padding="4,0,8,0" VerticalAlignment="Center">
+                    <Button x:Name="Button_CAM"
+                            Command="{Binding SwitchToCAMCommand}"
+                            Style="{StaticResource CAMButtonStyle}"
+                            Padding="4,0,8,0" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Image Source="pack://application:,,,/Icon/CAM.png" Width="20" Height="20"/>
-                            <TextBlock Text="CAM" Foreground="{StaticResource TitlebarTextColorBrush}" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="CAM" Margin="4,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                 </StackPanel>
@@ -51,9 +79,30 @@
         <!-- Function Bar Panel -->
         <Border Height="50" VerticalAlignment="Top" Margin="0,40,0,0" Background="{StaticResource FunctionBarBackColorBrush}">
             <Grid>
-                <Grid>
-                    <viewsControls:CAMFunction />
-                </Grid>
+                <ContentControl>
+                    <ContentControl.Style>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="ContentTemplate">
+                                <Setter.Value>
+                                    <DataTemplate>
+                                        <viewsControls:CAMFunction />
+                                    </DataTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CurrentFunctionBarType}" Value="CAD">
+                                    <Setter Property="ContentTemplate">
+                                        <Setter.Value>
+                                            <DataTemplate>
+                                                <viewsControls:CADFunction />
+                                            </DataTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
             </Grid>
         </Border>
         <!-- Function Panel + PropertyPanel 容器：上方為 Function Panel，底部為 Property Panel -->

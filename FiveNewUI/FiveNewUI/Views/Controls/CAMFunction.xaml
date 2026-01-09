@@ -13,7 +13,7 @@
    BorderThickness="0"
    Padding="12,4"
    VerticalAlignment="Center"
-   IsChecked="{Binding IsPropertyPanelVisible, Mode=TwoWay}">
+   IsChecked="{Binding DataContext.IsPropertyPanelVisible, RelativeSource={RelativeSource AncestorType=Window}, Mode=TwoWay}">
                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
                     <Image Source="pack://application:,,,/Icon/AddPath.png" Width="24" Height="24" HorizontalAlignment="Center"/>
                     <TextBlock Text="新增路徑" Foreground="{StaticResource FunctionButtonTextColorBrush}" FontSize="12" HorizontalAlignment="Center" Margin="0,1,0,0"/>
