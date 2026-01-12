@@ -77,6 +77,7 @@
                         </StackPanel>
                     </Button>
                 </StackPanel>
+                <!-- 右上角三個-->
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" HorizontalAlignment="Right">
                     <Button Background="Transparent" BorderThickness="0" Padding="6">
                         <Image Source="pack://application:,,,/Icon/Dash.png" Width="20" Height="20"/>
